@@ -230,6 +230,7 @@ a { color: inherit; text-decoration: none; }
   line-height: 1.05;
   letter-spacing: -0.6px;
 }
+.hero-title .accent { font-size: 0.7em; }  /* 본명이 주인공, J-Hawk는 별명 (2026-12-02) */
 .hero-intro {
   font-size: 16px;
   color: var(--muted);
