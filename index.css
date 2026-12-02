@@ -225,7 +225,8 @@ a { color: inherit; text-decoration: none; }
 }
 .hero-title {
   font-weight: 600;
-  font-size: 46px;
+  font-size: min(46px, 12.4vw);  /* 한 줄 유지 — 좁은 폰(320px)에서만 줄어듦 */
+  white-space: nowrap;
   line-height: 1.05;
   letter-spacing: -0.6px;
 }

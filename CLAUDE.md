@@ -62,7 +62,7 @@ python3 -m http.server 8000
 `.frame` 내부 섹션 순서 (위에서 아래):
 
 1. **Header** (`.page-header`) — 좌: `JH` 로고 박스(블루→청록, 2026-12-02 `J-HAWK` 라벨은 히어로와 중복이라 제거) / 우: `Seoul, KR`
-2. **Hero** (`section.hero`, 카드 박스 없음) — H1 `이종호 / J-Hawk`(`.accent`만 블루→청록 그라데이션) + 그 아래 줄에 회색 한 줄 소개(`"GD는 G-Dragon, JH는 J-Hawk"`) + 알약 버튼 2개 (콘텐츠 폭, 이메일 주소가 잘리지 않게 표시)
+2. **Hero** (`section.hero`, 카드 박스 없음) — H1 `이종호 J-Hawk` 한 줄(2026-12-02, `nowrap` + `min(46px, 12.4vw)`로 좁은 폰에서도 한 줄 유지, `.accent`만 블루→청록 그라데이션) + 그 아래 줄에 회색 한 줄 소개(`"GD는 G-Dragon, JH는 J-Hawk"`) + 알약 버튼 2개 (콘텐츠 폭, 이메일 주소가 잘리지 않게 표시)
    - 이메일(1번째): `mailto:jongho1972@gmail.com` (`.pill-primary` 블루→남색 알약 + 단색 봉투 아이콘)
    - Instagram(2번째): `https://www.instagram.com/jongho1972/?hl=ko` (`.pill-ghost` 핑크 테두리 알약)
 3. **Projects** (`프로젝트 / Claude Code로 만든 서비스`) — 10개 카드 행 (`.project-row`): 컬러 아이콘 타일 + 인덱스/태그 + 타이틀 + 부제 + chevron. 모두 현재 탭에서 열림.
