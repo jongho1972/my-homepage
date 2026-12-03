@@ -49,6 +49,7 @@ python3 -m http.server 8000
 
 - `index.html` — 단일 컬럼 모듈러 카드 페이지 (`.frame` 안에 7개 섹션)
 - `index.css` — 모든 스타일 (CSS 변수로 토큰화); 폰트는 프리텐다드(`--font-sans`, CDN 로드는 HTML `<link>`); 프레임워크 없음
+- `travel/index.html` + `travel/og-image.png` — 여행지별 추천 코스 목록 페이지(`jhawk.kr/travel/`, 2026-12-03, 전문가 3인 검토 반영). `../index.css` 재사용 + 인라인 style. 머리(라벨·33px 제목·소개 14px·아래 헤어라인) → 묶음 제목 `h2.group-head`(11px 회색 "국내 · 3곳"/"해외 · 2곳"/"함께 보기", section `aria-labelledby`) → 카드. 카드는 제목=지명만, 메타 태그=일수(`01 · 2박 3일`), 부제=일수 없는 행동 문구, 링크 `aria-label`에 전체 이름. "함께 보기"에 KTX 뚜벅이 카드(번호 없음). 헤더 로고·`‹ 홈`·푸터 `jhawk.kr` 링크는 패딩으로 터치 영역 44px 이상. canonical·OG 메타(이미지는 `공용/Design_MD/make_og.py`의 `jhawk.kr/travel/` 항목으로 생성). 각 여행 사이트 일정 목록 맨 아래에 `#more-courses`("다른 여행 코스 보기 ›" → 이 페이지) 링크가 있음
 - `license.html` — 손해평가사 자격증 이미지 전용 뷰어 페이지 (다크 라이트박스, `max-width: min(380px,86vw)` · `max-height: 78vh`로 모바일 풀스크린 방지, `noindex`, 안전영역·reduced-motion 처리). index.css에 의존하지 않는 인라인 스타일 단일 파일
 - `jh.jpg` — 프로필 사진(파비콘 폴백)
 - `favicon.svg` — 기본 파비콘
@@ -65,21 +66,18 @@ python3 -m http.server 8000
 2. **Hero** (`section.hero`, 카드 박스 없음) — H1 `이종호 J-Hawk` 한 줄(2026-12-02, `nowrap` + `min(46px, 12.4vw)`로 좁은 폰에서도 한 줄 유지, `.accent`만 블루→청록 그라데이션·크기 0.7em — 본명이 주인공, J-Hawk는 별명) + 그 아래 줄에 회색 한 줄 소개(`"GD는 G-Dragon, JH는 J-Hawk"`) + 알약 버튼 2개 (콘텐츠 폭, 이메일 주소가 잘리지 않게 표시)
    - 이메일(1번째): `mailto:jongho1972@gmail.com` (`.pill-primary` 블루→남색 알약 + 단색 봉투 아이콘)
    - Instagram(2번째): `https://www.instagram.com/jongho1972/?hl=ko` (`.pill-ghost` 핑크 테두리 알약)
-3. **Projects** (`프로젝트 / Claude Code로 만든 서비스`) — 10개 카드 행 (`.project-row`): 컬러 아이콘 타일 + 인덱스/태그 + 타이틀 + 부제 + chevron. 모두 현재 탭에서 열림.
+3. **Projects** (`프로젝트 / Claude Code로 만든 서비스`) — 8개 카드 행 (`.project-row`): 컬러 아이콘 타일 + 인덱스/태그 + 타이틀 + 부제 + chevron. 모두 현재 탭에서 열림.
    - 부제(`.proj-sub`, 2026-11-25 사용자 결정): **행동을 권하는 한 줄 문구**(기능 나열·기술 용어 금지, `OPEN`이 있어 "클릭·바로가기"도 쓰지 않음). 도구 카드는 "~보세요", 여행 카드는 "~가요·떠나요·걸어봐요"로 어미를 나눔. 390px에서 한 줄(360px 이하는 두 줄 허용). ETF는 수익을 암시하지 않음. 문구 속 숫자(KTX 36곳, 여행 일수)는 해당 사이트가 바뀌면 함께 수정
-   - 아이콘: (Lucide) ETF=`chart-spline`, 공개데이터=`chart-no-axes-combined`, 복권=`dices`, 사주=`moon-star`, 손금=`hand`, KTX 뚜벅이=`train-front`, 호남=`bridge`, 마쓰야마=`castle`, 동유럽=`church`, EDM=`disc-3`
-   - 여행 카드 순서: **KTX 뚜벅이 여행지를 여행 카드 맨 위**(2026-11-24 사용자 지시) → 그다음 **국내 먼저, 해외 다음**(2026-11-24 사용자 지시로 변경, 이전 2026-11-23엔 해외 먼저), 묶음 안에서는 최근 것 먼저 — 06 KTX 뚜벅이 · 07 호남 · 08 마쓰야마 · 09 동유럽. EDM(MUSIC) 카드는 맨 마지막(10번, 2026-11-25 사용자 지시). 전주·강릉은 2026-11-24 지시로 홈페이지에서 내리고 KTX 뚜벅이 여행지의 해당 카드에서 연결. 새 여행 코스 카드는 해당 묶음(국내/해외) 맨 앞에 넣고 번호 재정렬
-   - 10개 모두 `.project-row-live` 클래스: 타이틀 옆 라이브 점(`.proj-live`, 초록 `--live`) + 회색 chevron + 데스크탑 호버 시 `OPEN` 슬라이드인(`.proj-cta`, 분야 색). 모바일은 라이브 점·chevron만 노출(호버 없음).
+   - 아이콘: (Lucide) ETF=`chart-spline`, 공개데이터=`chart-no-axes-combined`, 복권=`dices`, 사주=`moon-star`, 손금=`hand`, KTX 뚜벅이=`train-front`, 여행지별 추천 코스=`map`, EDM=`disc-3` (하위 페이지 `travel/`: 호남=`bridge`, 강릉=`waves`, 전주=`landmark`, 마쓰야마=`castle`, 동유럽=`church`)
+   - 여행 카드(2026-12-03 사용자 지시로 묶음): 06 KTX 뚜벅이 여행지 · 07 **여행지별 추천 코스**(`/travel/` 하위 페이지, 공개 데이터 활용 사례처럼 카드 하나 → 목록 페이지). 개별 여행 코스 카드는 홈에 두지 않고 `travel/index.html`에 넣는다 — **국내 먼저, 해외 다음**, 국내는 만든 순서(2026-12-03 사용자 지시): 01 전주 · 02 강릉 · 03 호남 / 04 마쓰야마 · 05 동유럽. 코스를 추가·삭제하면 홈 카드 부제(`국내 3곳·해외 2곳, 코스 따라 떠나요`)·목록 묶음 제목 개수·푸터 `5 courses`·OG 라벨도 함께 고치고, 새 여행 사이트에도 `#more-courses` 링크를 넣을 것. EDM(MUSIC) 카드는 맨 마지막(08번)
+   - 8개 모두 `.project-row-live` 클래스: 타이틀 옆 라이브 점(`.proj-live`, 초록 `--live`, 장식이라 `aria-hidden`) + 회색 chevron + 데스크탑 호버 시 `OPEN` 슬라이드인(`.proj-cta`, 분야 색). 모바일은 라이브 점·chevron만 노출(호버 없음).
    - 비공개 항목을 추가할 때는 `.project-row-live`를 빼면 라이브 점 없이 표시됨.
    - `https://etf.jhawk.kr` — ETF 투자 가이드 · GUIDE
    - `https://lottery.jhawk.kr/` — 통계 기반 복권번호 생성기 · TOOL
    - `https://fortune.jhawk.kr/` — AI 사주팔자 · AI
    - `https://sonkum.jhawk.kr/` — AI 손금풀이 · PALMISTRY
-   - `https://edm-jahwk.netlify.app` — EDM DJ Console · MUSIC (10번, 맨 마지막)
-   - `https://tour-matsuyama-jhawk.netlify.app` — 일본 마쓰야마 여행 추천 코스 · TRAVEL (08번, 링크 공개·noindex)
+   - `https://edm-jahwk.netlify.app` — EDM DJ Console · MUSIC (08번, 맨 마지막)
    - `https://tour-ktx-jhawk.netlify.app` — KTX 뚜벅이 여행지 · TRAVEL (06번, 여행 카드 맨 위, 2026-11-24 추가. 공개·라이브, 자차 없이 가는 서울 출발 36곳 비교 페이지)
-   - `https://tour-jeolla-jhawk.netlify.app` — 호남 서남해안 여행 추천 코스 · TRAVEL (공개·라이브, 일반 추천 코스로 전환)
-   - `https://tour-europe-jhawk.netlify.app` — 동유럽 여행 코스 · TRAVEL (공개·라이브, 일반 추천 코스로 전환 / 실제 여행 일정은 보류)
    - `https://opendata-jhawk.netlify.app/` — 공개 데이터 활용 사례 · DATA (공개·라이브, 02번 위치. 인천공항·관광·면세 공개 데이터 대시보드)
    - 비공개 표기는 타이틀 옆 작은 🔒 (`.proj-lock`)
    - 프로젝트 아이콘(`.proj-icon`)은 `aria-hidden="true"` (스크린리더 중복 방지)

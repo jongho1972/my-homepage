@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0c0d0e">
+  <meta name="description" content="여행지별 추천 코스 — 전주 · 강릉 · 호남 서남해안 · 일본 마쓰야마 · 동유럽, 일차별 동선과 끼니별 맛집을 담은 인터랙티브 지도 모음">
+  <title>여행지별 추천 코스 · J-Hawk</title>
+  <link rel="canonical" href="https://jhawk.kr/travel/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jhawk.kr/travel/">
+  <meta property="og:title" content="여행지별 추천 코스 · J-Hawk">
+  <meta property="og:description" content="전주 · 강릉 · 호남 서남해안 · 일본 마쓰야마 · 동유럽 — 일차별 동선과 끼니별 맛집을 지도로">
+  <meta property="og:image" content="https://jhawk.kr/travel/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('motion');
+    }
+  </script>
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" rel="stylesheet">
+  <link href="../index.css?v=20261202c" rel="stylesheet">
+  <link href="../favicon.svg" rel="icon" type="image/svg+xml">
+  <link href="../jh.jpg" rel="icon" type="image/jpeg" sizes="any">
+  <link rel="preconnect" href="https://gc.zgo.at" crossorigin>
+  <style>
+    /* 헤더·푸터 링크: 보이는 크기는 그대로, 누르는 영역만 44px 이상 */
+    .brand { padding: 9px; margin: -9px; }
+    .back-link {
+      font-size: 14px; letter-spacing: var(--track-caption); color: var(--muted);
+      text-decoration: none; touch-action: manipulation;
+      padding: 14px 10px; margin: -14px -10px;
+    }
+    .back-link:hover { color: var(--ink); }
+    .colophon-foot .back-link { font-size: inherit; letter-spacing: inherit; }
+    /* 페이지 머리: 홈 히어로처럼 아래 헤어라인으로 목록과 구분 */
+    .travel-head { padding: 18px 2px 22px; border-bottom: 1px solid var(--rule); }
+    .travel-head .eyebrow { color: var(--tone); }
+    .travel-head h1 { font-size: 33px; font-weight: 600; line-height: 1.14; letter-spacing: var(--track-display); margin: 2px 0 0; }
+    .page-lead { margin: 10px 0 0; color: var(--muted); font-size: 14px; letter-spacing: var(--track-caption); }
+    /* 묶음 제목: 페이지 라벨보다 한 단계 낮은 회색 소형 라벨 */
+    .group-head {
+      margin: 0; padding: 26px 2px 10px;
+      font-size: 11px; font-weight: 500; letter-spacing: var(--track-label);
+      color: var(--muted); font-variant-numeric: tabular-nums;
+    }
+    .related .proj-tag::before { content: none; }
+  </style>
+</head>
+
+<body ontouchstart=""><!-- ontouchstart: iOS에서 :active 누름 표시를 켜기 위함 -->
+
+  <main class="frame">
+
+    <header class="page-header">
+      <a class="brand" href="/" aria-label="J-Hawk 홈으로"><span class="logo-box">JH</span></a>
+      <a class="back-link" href="/">‹ 홈</a>
+    </header>
+
+    <div class="travel-head cat-travel">
+      <div class="eyebrow">여행</div>
+      <h1>여행지별 추천 코스</h1>
+      <p class="page-lead">일차별 동선과 끼니별 맛집을 지도로 담았어요.</p>
+    </div>
+
+    <!-- 아이콘: Lucide (https://lucide.dev) — ISC License. Copyright (c) 2026 Lucide Icons and Contributors -->
+
+    <h2 class="group-head" id="g-kr">국내 · 3곳</h2>
+    <section class="project-list" aria-labelledby="g-kr">
+      <a class="card project-row project-row-live cat-travel" href="https://tour-jeonju-jhawk.netlify.app" aria-label="전주 여행 추천 코스, 2박 3일. 한옥마을 거닐러 다녀와요">
+        <span class="tile proj-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 18v-7m1.12-8.802a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949zM14 18v-7m4 7v-7M3 22h18M6 18v-7"/></svg></span>
+        <span class="proj-body">
+          <span class="proj-meta"><span class="proj-idx">01</span><span class="proj-tag">2박 3일</span></span>
+          <span class="proj-title">전주<span class="proj-live" aria-hidden="true"></span></span>
+          <span class="proj-sub">한옥마을 거닐러 다녀와요</span>
+        </span>
+        <span class="proj-tail" aria-hidden="true"><span class="proj-cta">OPEN</span><span class="proj-chev">›</span></span>
+      </a>
+      <a class="card project-row project-row-live cat-travel" href="https://tour-gangneung-jhawk.netlify.app" aria-label="강릉 여행 추천 코스, 2박 3일. 순두부 먹고 바다 보러 떠나요">
+        <span class="tile proj-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2c2.5 0 2.5-2 5-2c1.3 0 1.9.5 2.5 1M2 12c.6.5 1.2 1 2.5 1c2.5 0 2.5-2 5-2c2.6 0 2.4 2 5 2c2.5 0 2.5-2 5-2c1.3 0 1.9.5 2.5 1M2 18c.6.5 1.2 1 2.5 1c2.5 0 2.5-2 5-2c2.6 0 2.4 2 5 2c2.5 0 2.5-2 5-2c1.3 0 1.9.5 2.5 1"/></svg></span>
+        <span class="proj-body">
+          <span class="proj-meta"><span class="proj-idx">02</span><span class="proj-tag">2박 3일</span></span>
+          <span class="proj-title">강릉<span class="proj-live" aria-hidden="true"></span></span>
+          <span class="proj-sub">순두부 먹고 바다 보러 떠나요</span>
+        </span>
+        <span class="proj-tail" aria-hidden="true"><span class="proj-cta">OPEN</span><span class="proj-chev">›</span></span>
+      </a>
+      <a class="card project-row project-row-live cat-travel" href="https://tour-jeolla-jhawk.netlify.app" aria-label="호남 서남해안 여행 추천 코스, 5박 6일. 군산에서 여수까지 맛보러 가요">
+        <span class="tile proj-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 9.728V16m4-6.272V16m4 4V4m4 7l-4-4A7.5 7.5 0 0 1 6 7l-4 4m20 5H2m4 4V4"/></svg></span>
+        <span class="proj-body">
+          <span class="proj-meta"><span class="proj-idx">03</span><span class="proj-tag">5박 6일</span></span>
+          <span class="proj-title">호남 서남해안<span class="proj-live" aria-hidden="true"></span></span>
+          <span class="proj-sub">군산에서 여수까지 맛보러 가요</span>
+        </span>
+        <span class="proj-tail" aria-hidden="true"><span class="proj-cta">OPEN</span><span class="proj-chev">›</span></span>
+      </a>
+    </section>
+
+    <h2 class="group-head" id="g-os">해외 · 2곳</h2>
+    <section class="project-list" aria-labelledby="g-os">
+      <a class="card project-row project-row-live cat-travel" href="https://tour-matsuyama-jhawk.netlify.app" aria-label="일본 마쓰야마 여행 추천 코스, 3박 4일. 도고온천에 몸 담그러 떠나요">
+        <span class="tile proj-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 5V3m4 2V3m1 18v-3a3 3 0 0 0-6 0v3m9-18v8m0-6H6m16 6H2"/><path d="M22 9v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9m4-6v8"/></svg></span>
+        <span class="proj-body">
+          <span class="proj-meta"><span class="proj-idx">04</span><span class="proj-tag">3박 4일</span></span>
+          <span class="proj-title">일본 마쓰야마<span class="proj-live" aria-hidden="true"></span></span>
+          <span class="proj-sub">도고온천에 몸 담그러 떠나요</span>
+        </span>
+        <span class="proj-tail" aria-hidden="true"><span class="proj-cta">OPEN</span><span class="proj-chev">›</span></span>
+      </a>
+      <a class="card project-row project-row-live cat-travel" href="https://tour-europe-jhawk.netlify.app" aria-label="동유럽 여행 추천 코스, 9박 11일. 부다페스트에서 프라하까지 걸어봐요">
+        <span class="tile proj-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 9h4m-2-2v5m2 9v-3a2 2 0 0 0-4 0v3"/><path d="m18 9l3.52 2.147a1 1 0 0 1 .48.854V19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6.999a1 1 0 0 1 .48-.854L6 9"/><path d="M6 21V7a1 1 0 0 1 .376-.782l5-3.999a1 1 0 0 1 1.249.001l5 4A1 1 0 0 1 18 7v14"/></svg></span>
+        <span class="proj-body">
+          <span class="proj-meta"><span class="proj-idx">05</span><span class="proj-tag">9박 11일</span></span>
+          <span class="proj-title">동유럽<span class="proj-live" aria-hidden="true"></span></span>
+          <span class="proj-sub">부다페스트에서 프라하까지 걸어봐요</span>
+        </span>
+        <span class="proj-tail" aria-hidden="true"><span class="proj-cta">OPEN</span><span class="proj-chev">›</span></span>
+      </a>
+    </section>
+
+    <h2 class="group-head" id="g-rel">함께 보기</h2>
+    <section class="project-list related" aria-labelledby="g-rel">
+      <a class="card project-row project-row-live cat-travel" href="https://tour-ktx-jhawk.netlify.app" aria-label="KTX 뚜벅이 여행지, 서울 출발 · 당일·1박. 차 없이 떠날 36곳, 골라보세요">
+        <span class="tile proj-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3.1V7a4 4 0 0 0 8 0V3.1M9 15l-1-1m7 1l1-1"/><path d="M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Zm-1 0l-2 3m10-3l2 3"/></svg></span>
+        <span class="proj-body">
+          <span class="proj-meta"><span class="proj-tag">서울 출발 · 당일·1박</span></span>
+          <span class="proj-title">KTX 뚜벅이 여행지<span class="proj-live" aria-hidden="true"></span></span>
+          <span class="proj-sub">차 없이 떠날 36곳, 골라보세요</span>
+        </span>
+        <span class="proj-tail" aria-hidden="true"><span class="proj-cta">OPEN</span><span class="proj-chev">›</span></span>
+      </a>
+    </section>
+
+    <footer class="colophon">
+      <p class="colophon-body">
+        이 페이지는 <span class="accent">Claude Code</span>와 함께 만들었습니다.
+      </p>
+      <div class="colophon-foot">
+        <a class="back-link" href="/">jhawk.kr</a>
+        <span>5 courses</span>
+      </div>
+    </footer>
+
+  </main>
+
+  <script data-goatcounter="https://jongho1972.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
+  <script>
+    // 모션: 스크롤 등장 (index.html과 같은 방식, 숨김 대상은 index.css의 motion 목록)
+    (function () {
+      if (!document.documentElement.classList.contains('motion')) return;
+      var io = new IntersectionObserver(function (entries) {
+        var n = 0;
+        entries.forEach(function (e) {
+          if (!e.isIntersecting && e.boundingClientRect.top >= 0) return;
+          e.target.style.animationDelay = Math.min(n++, 5) * 40 + 'ms';
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        });
+      }, { rootMargin: '0px 0px -6% 0px' });
+      document.querySelectorAll('.project-row')
+        .forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+
+</body>
+
+</html>
