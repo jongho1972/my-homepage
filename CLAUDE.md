@@ -64,8 +64,8 @@ python3 -m http.server 8000
 
 1. **Header** (`.page-header`) — 좌: `JH` 로고 박스(블루→청록, 2026-12-02 `J-HAWK` 라벨은 히어로와 중복이라 제거) / 우: `Seoul, KR`
 2. **Hero** (`section.hero`, 카드 박스 없음) — H1 `이종호 J-Hawk` 한 줄(2026-12-02, `nowrap` + `min(46px, 12.4vw)`로 좁은 폰에서도 한 줄 유지, `.accent`만 블루→청록 그라데이션·크기 0.7em — 본명이 주인공, J-Hawk는 별명) + 그 아래 줄에 회색 한 줄 소개(`"GD는 G-Dragon, JH는 J-Hawk"`) + 알약 버튼 2개 (콘텐츠 폭, 이메일 주소가 잘리지 않게 표시)
-   - 이메일(1번째): `mailto:jongho1972@gmail.com` (`.pill-ghost` 테두리 알약 + 단색 봉투 아이콘, 인스타그램과 동일 스타일 2026-12-04)
-   - Instagram(2번째): `https://www.instagram.com/jongho1972/?hl=ko` (`.pill-ghost` 핑크 테두리 알약)
+   - Instagram(1번째): `https://www.instagram.com/jongho1972/?hl=ko` (`.pill-ghost` 핑크 테두리 알약, 2026-12-04 이메일과 자리 바꿈)
+   - 이메일(2번째): `mailto:jongho1972@gmail.com` (`.pill-ghost` 테두리 알약 + 단색 봉투 아이콘, 인스타그램과 동일 스타일 2026-12-04)
 3. **Projects** (`프로젝트 / Claude Code로 만든 서비스`) — 9개 카드 행 (`.project-row`): 컬러 아이콘 타일 + 인덱스/태그 + 타이틀 + 부제 + chevron. 모두 현재 탭에서 열림.
    - 카드 순서(2026-12-04 사용자 지시): **MONEY → STUDY → DATA → TRAVEL(2장) → LOTTERY → FORTUNE → PALMISTRY → MUSIC**. 번호(`.proj-idx`)는 01~09 순서대로 다시 매김
    - 부제(`.proj-sub`, 2026-11-25 사용자 결정): **행동을 권하는 한 줄 문구**(기능 나열·기술 용어 금지, `OPEN`이 있어 "클릭·바로가기"도 쓰지 않음). 도구 카드는 "~보세요", 여행 카드는 "~가요·떠나요·걸어봐요"로 어미를 나눔. 390px에서 한 줄(360px 이하는 두 줄 허용). ETF는 수익을 암시하지 않음. 문구 속 숫자(KTX 36곳, 여행 일수)는 해당 사이트가 바뀌면 함께 수정
