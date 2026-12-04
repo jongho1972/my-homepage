@@ -64,7 +64,7 @@ python3 -m http.server 8000
 
 1. **Header** (`.page-header`) — 좌: `JH` 로고 박스(블루→청록, 2026-12-02 `J-HAWK` 라벨은 히어로와 중복이라 제거) / 우: `Seoul, KR`
 2. **Hero** (`section.hero`, 카드 박스 없음) — H1 `이종호 J-Hawk` 한 줄(2026-12-02, `nowrap` + `min(46px, 12.4vw)`로 좁은 폰에서도 한 줄 유지, `.accent`만 블루→청록 그라데이션·크기 0.7em — 본명이 주인공, J-Hawk는 별명) + 그 아래 줄에 회색 한 줄 소개(`"GD는 G-Dragon, JH는 J-Hawk"`) + 알약 버튼 2개 (콘텐츠 폭, 이메일 주소가 잘리지 않게 표시)
-   - 이메일(1번째): `mailto:jongho1972@gmail.com` (`.pill-primary` 블루→남색 알약 + 단색 봉투 아이콘)
+   - 이메일(1번째): `mailto:jongho1972@gmail.com` (`.pill-ghost` 테두리 알약 + 단색 봉투 아이콘, 인스타그램과 동일 스타일 2026-12-04)
    - Instagram(2번째): `https://www.instagram.com/jongho1972/?hl=ko` (`.pill-ghost` 핑크 테두리 알약)
 3. **Projects** (`프로젝트 / Claude Code로 만든 서비스`) — 9개 카드 행 (`.project-row`): 컬러 아이콘 타일 + 인덱스/태그 + 타이틀 + 부제 + chevron. 모두 현재 탭에서 열림.
    - 카드 순서(2026-12-04 사용자 지시): **MONEY → STUDY → DATA → TRAVEL(2장) → LOTTERY → FORTUNE → PALMISTRY → MUSIC**. 번호(`.proj-idx`)는 01~09 순서대로 다시 매김
