@@ -13,12 +13,13 @@
 | 프로젝트 | URL |
 |----------|-----|
 | ETF 투자 가이드 | https://etf.jhawk.kr |
+| Learning Hub (로그인 필요) | https://learn.jhawk.kr |
 | 공개 데이터 활용 사례 | https://opendata-jhawk.netlify.app |
+| KTX 뚜벅이 여행지 | https://tour-ktx-jhawk.netlify.app |
+| 여행지별 추천 코스 (전주·강릉·호남 서남해안·일본 마쓰야마·동유럽) | https://jhawk.kr/travel/ |
 | 통계 기반 복권번호 생성기 | https://lottery.jhawk.kr |
 | AI 사주팔자 | https://fortune.jhawk.kr |
 | AI 손금풀이 | https://sonkum.jhawk.kr |
-| KTX 뚜벅이 여행지 | https://tour-ktx-jhawk.netlify.app |
-| 여행지별 추천 코스 (전주·강릉·호남 서남해안·일본 마쓰야마·동유럽) | https://jhawk.kr/travel/ |
 | EDM DJ Console | https://edm-jahwk.netlify.app |
 
 ## 기술 스택

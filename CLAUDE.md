@@ -66,20 +66,22 @@ python3 -m http.server 8000
 2. **Hero** (`section.hero`, 카드 박스 없음) — H1 `이종호 J-Hawk` 한 줄(2026-12-02, `nowrap` + `min(46px, 12.4vw)`로 좁은 폰에서도 한 줄 유지, `.accent`만 블루→청록 그라데이션·크기 0.7em — 본명이 주인공, J-Hawk는 별명) + 그 아래 줄에 회색 한 줄 소개(`"GD는 G-Dragon, JH는 J-Hawk"`) + 알약 버튼 2개 (콘텐츠 폭, 이메일 주소가 잘리지 않게 표시)
    - 이메일(1번째): `mailto:jongho1972@gmail.com` (`.pill-primary` 블루→남색 알약 + 단색 봉투 아이콘)
    - Instagram(2번째): `https://www.instagram.com/jongho1972/?hl=ko` (`.pill-ghost` 핑크 테두리 알약)
-3. **Projects** (`프로젝트 / Claude Code로 만든 서비스`) — 8개 카드 행 (`.project-row`): 컬러 아이콘 타일 + 인덱스/태그 + 타이틀 + 부제 + chevron. 모두 현재 탭에서 열림.
+3. **Projects** (`프로젝트 / Claude Code로 만든 서비스`) — 9개 카드 행 (`.project-row`): 컬러 아이콘 타일 + 인덱스/태그 + 타이틀 + 부제 + chevron. 모두 현재 탭에서 열림.
+   - 카드 순서(2026-12-04 사용자 지시): **MONEY → STUDY → DATA → TRAVEL(2장) → LOTTERY → FORTUNE → PALMISTRY → MUSIC**. 번호(`.proj-idx`)는 01~09 순서대로 다시 매김
    - 부제(`.proj-sub`, 2026-11-25 사용자 결정): **행동을 권하는 한 줄 문구**(기능 나열·기술 용어 금지, `OPEN`이 있어 "클릭·바로가기"도 쓰지 않음). 도구 카드는 "~보세요", 여행 카드는 "~가요·떠나요·걸어봐요"로 어미를 나눔. 390px에서 한 줄(360px 이하는 두 줄 허용). ETF는 수익을 암시하지 않음. 문구 속 숫자(KTX 36곳, 여행 일수)는 해당 사이트가 바뀌면 함께 수정
-   - 아이콘: (Lucide) ETF=`chart-spline`, 공개데이터=`chart-no-axes-combined`, 복권=`dices`, 사주=`moon-star`, 손금=`hand`, KTX 뚜벅이=`train-front`, 여행지별 추천 코스=`map`, EDM=`disc-3` (하위 페이지 `travel/`: 호남=`bridge`, 강릉=`waves`, 전주=`landmark`, 마쓰야마=`castle`, 동유럽=`church`)
-   - 여행 카드(2026-12-03 사용자 지시로 묶음): 06 KTX 뚜벅이 여행지 · 07 **여행지별 추천 코스**(`/travel/` 하위 페이지, 공개 데이터 활용 사례처럼 카드 하나 → 목록 페이지). 개별 여행 코스 카드는 홈에 두지 않고 `travel/index.html`에 넣는다 — **국내 먼저, 해외 다음**, 국내는 만든 순서(2026-12-03 사용자 지시): 01 전주 · 02 강릉 · 03 호남 / 04 마쓰야마 · 05 동유럽. 코스를 추가·삭제하면 홈 카드 부제(`국내 3곳·해외 2곳, 코스 따라 떠나요`)·목록 묶음 제목 개수·푸터 `5 courses`·OG 라벨도 함께 고치고, 새 여행 사이트에도 `#more-courses` 링크를 넣을 것. EDM(MUSIC) 카드는 맨 마지막(08번)
-   - 8개 모두 `.project-row-live` 클래스: 타이틀 옆 라이브 점(`.proj-live`, 초록 `--live`, 장식이라 `aria-hidden`) + 회색 chevron + 데스크탑 호버 시 `OPEN` 슬라이드인(`.proj-cta`, 분야 색). 모바일은 라이브 점·chevron만 노출(호버 없음).
+   - 아이콘: (Lucide) ETF=`chart-spline`, 공개데이터=`chart-no-axes-combined`, 복권=`dices`, 사주=`moon-star`, 손금=`hand`, KTX 뚜벅이=`train-front`, 여행지별 추천 코스=`map`, Learning Hub=`graduation-cap`, EDM=`disc-3` (하위 페이지 `travel/`: 호남=`bridge`, 강릉=`waves`, 전주=`landmark`, 마쓰야마=`castle`, 동유럽=`church`)
+   - 여행 카드(2026-12-03 사용자 지시로 묶음): 04 KTX 뚜벅이 여행지 · 05 **여행지별 추천 코스**(`/travel/` 하위 페이지, 공개 데이터 활용 사례처럼 카드 하나 → 목록 페이지). 개별 여행 코스 카드는 홈에 두지 않고 `travel/index.html`에 넣는다 — **국내 먼저, 해외 다음**, 국내는 만든 순서(2026-12-03 사용자 지시): 01 전주 · 02 강릉 · 03 호남 / 04 마쓰야마 · 05 동유럽. 코스를 추가·삭제하면 홈 카드 부제(`국내 3곳·해외 2곳, 코스 따라 떠나요`)·목록 묶음 제목 개수·푸터 `5 courses`·OG 라벨도 함께 고치고, 새 여행 사이트에도 `#more-courses` 링크를 넣을 것. EDM(MUSIC) 카드는 맨 마지막(09번)
+   - 9개 모두 `.project-row-live` 클래스: 타이틀 옆 라이브 점(`.proj-live`, 초록 `--live`, 장식이라 `aria-hidden`) + 회색 chevron + 데스크탑 호버 시 `OPEN` 슬라이드인(`.proj-cta`, 분야 색). 모바일은 라이브 점·chevron만 노출(호버 없음).
    - 비공개 항목을 추가할 때는 `.project-row-live`를 빼면 라이브 점 없이 표시됨.
    - `https://etf.jhawk.kr` — ETF 투자 가이드 · GUIDE
    - `https://lottery.jhawk.kr/` — 통계 기반 복권번호 생성기 · TOOL
    - `https://fortune.jhawk.kr/` — AI 사주팔자 · AI
    - `https://sonkum.jhawk.kr/` — AI 손금풀이 · PALMISTRY
-   - `https://edm-jahwk.netlify.app` — EDM DJ Console · MUSIC (08번, 맨 마지막)
-   - `https://tour-ktx-jhawk.netlify.app` — KTX 뚜벅이 여행지 · TRAVEL (06번, 여행 카드 맨 위, 2026-11-24 추가. 공개·라이브, 자차 없이 가는 서울 출발 36곳 비교 페이지)
-   - `https://opendata-jhawk.netlify.app/` — 공개 데이터 활용 사례 · DATA (공개·라이브, 02번 위치. 인천공항·관광·면세 공개 데이터 대시보드)
-   - 비공개 표기는 타이틀 옆 작은 🔒 (`.proj-lock`)
+   - `https://learn.jhawk.kr/` — Learning Hub · STUDY (02번, 2026-12-04 사용자 지시로 ETF 다음 자리, 골드 `.cat-gold`, 부제 "개인 학습을 위한 비공개 사이트". 본인 전용 로그인 사이트라 타이틀 옆 회색 Lucide `lock` 선 아이콘 `.proj-lock`(`aria-label="로그인 필요"`) + 라이브 점)
+   - `https://edm-jahwk.netlify.app` — EDM DJ Console · MUSIC (09번, 맨 마지막)
+   - `https://tour-ktx-jhawk.netlify.app` — KTX 뚜벅이 여행지 · TRAVEL (04번, 여행 카드 맨 위, 2026-11-24 추가. 공개·라이브, 자차 없이 가는 서울 출발 36곳 비교 페이지)
+   - `https://opendata-jhawk.netlify.app/` — 공개 데이터 활용 사례 · DATA (공개·라이브, 03번 위치. 인천공항·관광·면세 공개 데이터 대시보드)
+   - 로그인 필요 표기는 타이틀 옆 `.proj-lock` 안에 Lucide `lock` 인라인 SVG(13px·회색, 이모지 금지)
    - 프로젝트 아이콘(`.proj-icon`)은 `aria-hidden="true"` (스크린리더 중복 방지)
 4. **History** (`이력 / 거쳐온 길`) — `.timeline-card` 인라인 타임라인 7개 (성균관대 학·석사 + 5개 회사). 행마다 `.cat-*`로 단계 색, 마지막 항목 `.t-row-current`는 기간 글자도 분야 색
    - LG유플러스 · 호텔신라는 `.t-role-list`로 부서 다중 표기 (미들닷 prefix)
