@@ -15,7 +15,7 @@
     }
   </script>
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" rel="stylesheet">
-  <link href="index.css?v=20261222b" rel="stylesheet">
+  <link href="index.css?v=20261222c" rel="stylesheet">
   <link href="favicon.svg" rel="icon" type="image/svg+xml">
   <link href="jh.jpg" rel="icon" type="image/jpeg" sizes="any">
   <link rel="preconnect" href="https://gc.zgo.at" crossorigin>
@@ -36,7 +36,43 @@
     <!-- Hero -->
     <section class="hero">
       <div class="hero-headline">
-        <h1 class="hero-title">이종호 <span class="accent">J-Hawk</span></h1>
+        <h1 class="hero-title"><span class="hero-name">이종호</span> <span class="accent">J-Hawk</span></h1>
+        <script>
+          // 이름 자판 조합 → 끝나면 .intro를 떼어 아래 요소가 차례로 등장 (이름을 누르면 다시 재생)
+          (function () {
+            var root = document.documentElement;
+            if (!root.classList.contains('motion')) return;
+            var name = document.querySelector('.hero-name');
+            var STEPS = ['ㅇ', '이', '잊', '이조', '이종', '이종ㅎ', '이종호'];
+            var STEP_MS = 125, timer;
+
+            function finish() {
+              clearTimeout(timer);
+              name.classList.remove('typing');
+              removeEventListener('scroll', finish);
+              if (!root.classList.contains('intro')) return;
+              root.classList.remove('intro');
+              document.dispatchEvent(new Event('introend'));
+            }
+            function type(i) {
+              name.dataset.typed = STEPS[i];
+              timer = i < STEPS.length - 1 ? setTimeout(type, STEP_MS, i + 1) : setTimeout(finish, 260);
+            }
+            function play() {
+              clearTimeout(timer);
+              name.dataset.typed = '';
+              name.classList.add('typing');
+              timer = setTimeout(type, 200, 0);
+            }
+
+            root.classList.add('intro');
+            addEventListener('scroll', finish, { passive: true });   // 먼저 스크롤하면 기다리게 하지 않음
+            play();
+            // 조합 중 글자('잊' 등)의 폰트를 미리 받아 글꼴이 바뀌어 보이지 않게 함
+            document.fonts.load('600 46px Pretendard', STEPS.join('')).catch(function () {});
+            name.addEventListener('click', function () { if (!name.classList.contains('typing')) play(); });
+          })();
+        </script>
         <p class="hero-intro">“GD는 G-Dragon, JH는 J-Hawk”</p>
       </div>
       <div class="hero-actions">
@@ -313,19 +349,21 @@
     (function () {
       if (!document.documentElement.classList.contains('motion')) return;
 
+      // 첫 화면은 이름 → 소개 → 버튼 → 섹션 제목 → 카드 순으로 위에서부터 등장
+      var STAGGER = 180;     // 카드·아이콘 사이 시차(ms)
+      var leadUntil = 0;     // 이 시각까지는 히어로 등장을 기다림
+      function lead() { return Math.max(0, leadUntil - performance.now()); }
+
       var io = new IntersectionObserver(function (entries) {
-        var n = 0;
+        var n = 0, wait = lead();
         entries.forEach(function (e) {
           // 빠른 스크롤·위치 복원으로 이미 지나친 요소도 표시
           if (!e.isIntersecting && e.boundingClientRect.top >= 0) return;
-          e.target.style.animationDelay = Math.min(n++, 5) * 40 + 'ms';
+          e.target.style.animationDelay = (wait ? wait + n++ * STAGGER : Math.min(n++, 5) * 40) + 'ms';
           e.target.classList.add('in');
           io.unobserve(e.target);
         });
       }, { rootMargin: '0px 0px -6% 0px' });
-      document.querySelectorAll('.section-head, .project-row, .timeline-card, .songs')
-        .forEach(function (el) { io.observe(el); });
-
       // 프로젝트 아이콘: 카드가 화면 안쪽에 들어오면 1회, 마우스를 올리면 다시 재생
       function playIcon(row, delay) {
         if (row.classList.contains('play')) return;
@@ -334,19 +372,28 @@
         setTimeout(function () { row.classList.remove('play'); }, delay + 2200);
       }
       var iconIo = new IntersectionObserver(function (entries) {
-        var n = 0;
+        var n = 0, wait = lead();
+        if (wait) wait += STAGGER;   // 카드보다 먼저 나오는 섹션 제목 몫
         entries.forEach(function (e) {
           if (!e.isIntersecting && e.boundingClientRect.top >= 0) return;
-          playIcon(e.target, 250 + n++ * 220);
+          playIcon(e.target, wait + 250 + n++ * STAGGER);
           iconIo.unobserve(e.target);
         });
       }, { rootMargin: '0px 0px -14% 0px' });
       document.querySelectorAll('.project-row').forEach(function (row) {
-        iconIo.observe(row);
         row.addEventListener('pointerenter', function (e) {
           if (e.pointerType === 'mouse') playIcon(row, 0);
         });
       });
+
+      function start() {
+        if (window.scrollY < 100) leadUntil = performance.now() + 480;
+        document.querySelectorAll('.section-head, .project-row, .timeline-card, .songs')
+          .forEach(function (el) { io.observe(el); });
+        document.querySelectorAll('.project-row').forEach(function (row) { iconIo.observe(row); });
+      }
+      if (document.documentElement.classList.contains('intro')) document.addEventListener('introend', start, { once: true });
+      else start();
 
       var line = document.querySelector('.timeline-draw');
       var rows = Array.from(line.children);

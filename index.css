@@ -659,6 +659,8 @@ a { color: inherit; text-decoration: none; }
   to   { background-position: 0 0; }
 }
 
+@keyframes caret { 50% { border-color: transparent; } }
+
 /* 프로젝트 아이콘 (index.html 스크립트가 .play를 붙였다 뗌) */
 @keyframes i-draw     { from { stroke-dashoffset: var(--off); } to { stroke-dashoffset: 0; } }
 /* 타일이 튀어나오며 분야 색 고리가 퍼짐 */
@@ -748,14 +750,30 @@ a { color: inherit; text-decoration: none; }
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-    animation: shine 1.4s ease-in-out 0.5s both;
+    animation: rise 0.38s ease-out backwards, shine 1.4s ease-in-out 0.25s both;
   }
 
-  .hero-title,
+  /* 이름 자판 조합: 실제 글자는 투명하게 자리만 지키고, 조합 중 글자(data-typed)와 커서를 겹쳐 보임 */
+  .hero-name { position: relative; cursor: default; }
+  .hero-name.typing { color: transparent; }
+  .hero-name.typing::before {
+    content: attr(data-typed);
+    position: absolute;
+    left: 0;
+    top: 0;
+    line-height: normal;   /* 완성된 글자와 높이를 맞춤 */
+    padding-right: 3px;
+    color: var(--ink);
+    border-right: 3px solid var(--accent);
+    animation: caret 0.5s step-end infinite;
+  }
+
   .hero-intro,
   .hero-actions { animation: rise 0.38s ease-out backwards; }
-  .hero-intro { animation-delay: 60ms; }
-  .hero-actions { animation-delay: 120ms; }
+  .hero-intro { animation-delay: 160ms; }
+  .hero-actions { animation-delay: 320ms; }
+  /* 이름이 완성될 때까지 대기 — .intro가 떨어지면 위 애니메이션이 그때 시작됨 */
+  .intro :is(.hero-title .accent, .hero-intro, .hero-actions) { opacity: 0; animation: none; }
 
   .motion :is(.section-head, .project-row, .timeline-card, .songs):not(.in) { opacity: 0; }
   .in { animation: rise 0.4s ease-out backwards; }
