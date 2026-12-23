@@ -32,6 +32,8 @@
 ```
 ├── index.html   # 단일 컬럼 프로필 페이지
 ├── index.css    # 전체 스타일 (CSS 변수 토큰화)
+├── intro-mobile.mp4   # 첫 방문 인트로 영상 (세로 화면)
+├── intro-desktop.mp4  # 첫 방문 인트로 영상 (가로 화면)
 ├── favicon.svg  # 기본 파비콘
 └── jh.jpg       # 프로필 사진 / 파비콘 폴백
 ```
