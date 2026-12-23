@@ -21,7 +21,7 @@
     }
   </script>
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" rel="stylesheet">
-  <link href="index.css?v=20261223c" rel="stylesheet">
+  <link href="index.css?v=20261223d" rel="stylesheet">
   <link href="favicon.svg" rel="icon" type="image/svg+xml">
   <link href="jh.jpg" rel="icon" type="image/jpeg" sizes="any">
   <link rel="preconnect" href="https://gc.zgo.at" crossorigin>
@@ -129,6 +129,7 @@
             function play() {
               clearTimeout(timer);
               name.dataset.typed = '';
+              name.classList.remove('sweep');
               name.classList.add('typing');
               timer = setTimeout(type, 200, 0);
             }
@@ -139,11 +140,14 @@
               name.dataset.typed = '';
               name.classList.add('typing');
               document.addEventListener('splashend', function () {
-                root.classList.contains('settled') ? finish() : play();
+                if (!root.classList.contains('settled')) return play();
+                finish();
+                name.classList.add('sweep');   // 완성된 이름은 지우지 않고 빛만 지나감 → J-Hawk → 아이콘 순
               }, { once: true });
             } else play();
             // 조합 중 글자('잊' 등)의 폰트를 미리 받아 글꼴이 바뀌어 보이지 않게 함
             document.fonts.load('600 46px Pretendard', STEPS.join('')).catch(function () {});
+            name.addEventListener('animationend', function () { name.classList.remove('sweep'); });
             name.addEventListener('click', function () { if (!name.classList.contains('typing')) play(); });
           })();
         </script>
@@ -424,7 +428,9 @@
       if (!document.documentElement.classList.contains('motion')) return;
 
       // 첫 화면은 이름 → 소개 → 버튼 → 섹션 제목 → 카드 순으로 위에서부터 등장
-      var STAGGER = 180;     // 카드·아이콘 사이 시차(ms)
+      var STAGGER = 180;     // 카드 등장 시차(ms)
+      var ICON_STAGGER = 350;   // 아이콘 움직임 시차(ms)
+      var nextIconAt = 0;    // 다음 아이콘이 움직일 시각 — 이름 → J-Hawk 효과가 끝난 뒤부터 위에서 차례로
       var leadUntil = 0;     // 이 시각까지는 히어로 등장을 기다림
       function lead() { return Math.max(0, leadUntil - performance.now()); }
 
@@ -446,13 +452,19 @@
         setTimeout(function () { row.classList.remove('play'); }, delay + 2200);
       }
       var iconIo = new IntersectionObserver(function (entries) {
-        var n = 0, wait = lead();
-        if (wait) wait += STAGGER;   // 카드보다 먼저 나오는 섹션 제목 몫
+        var now = performance.now();
         entries.forEach(function (e) {
-          if (!e.isIntersecting && e.boundingClientRect.top >= 0) return;
+          var passed = !e.isIntersecting && e.boundingClientRect.top < 0;   // 이미 지나친 카드는 차례를 차지하지 않음
+          if (!e.isIntersecting && !passed) return;
+          var delay = 0;
+          if (!passed) {
+            var at = Math.max(now + 250, nextIconAt);
+            nextIconAt = at + ICON_STAGGER;
+            delay = at - now;
+          }
           // 인트로 영상에서 이어진 카드는 이미 보이는 상태라, 차례가 될 때까지 아이콘을 숨기지 않고 기다렸다 재생
-          if (e.target.classList.contains('played')) setTimeout(playIcon, 500 + n++ * STAGGER, e.target, 0);
-          else playIcon(e.target, wait + 250 + n++ * STAGGER);
+          if (e.target.classList.contains('played')) setTimeout(playIcon, delay, e.target, 0);
+          else playIcon(e.target, delay);
           iconIo.unobserve(e.target);
         });
       }, { rootMargin: '0px 0px -14% 0px' });
@@ -463,7 +475,10 @@
       });
 
       function start() {
-        if (document.documentElement.classList.contains('settled')) {   // 영상에서 이미 조립된 첫 화면은 바로 표시
+        var settled = document.documentElement.classList.contains('settled');
+        // J-Hawk의 빛이 지나간 직후 (index.css의 shine 시작 시각과 맞춤)
+        if (window.scrollY < 100) nextIconAt = performance.now() + (settled ? 2200 : 1400);
+        if (settled) {   // 영상에서 이미 조립된 첫 화면은 바로 표시
           document.querySelectorAll('.section-head, .project-row, .timeline-card, .songs').forEach(function (el) {
             if (el.getBoundingClientRect().top >= innerHeight) return;
             el.style.animation = 'none';

@@ -775,9 +775,16 @@ a { color: inherit; text-decoration: none; }
   /* 이름이 완성될 때까지 대기 — .intro가 떨어지면 위 애니메이션이 그때 시작됨 */
   .intro :is(.hero-title .accent, .hero-intro, .hero-actions) { opacity: 0; animation: none; }
 
-  /* 인트로 영상을 끝까지 본 경우: 영상의 완성 화면과 이어지도록 등장 효과 생략, 빛만 한 번 */
+  /* 인트로 영상을 끝까지 본 경우: 영상의 완성 화면과 이어지도록 등장 효과 생략, 빛만 이름 → J-Hawk 순으로 한 번씩 */
   .settled :is(.hero-intro, .hero-actions) { animation: none; }
-  .settled .hero-title .accent { animation: shine 1.4s ease-in-out 0.5s both; }
+  .hero-name.sweep {
+    background: linear-gradient(100deg, var(--ink) 38%, #7fb0ee 47%, #7cc4ba 53%, var(--ink) 62%) 100% 0 / 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 1.4s ease-in-out 0.3s both;
+  }
+  .settled .hero-title .accent { animation: shine 1.4s ease-in-out 1s both; }
 
   .motion :is(.section-head, .project-row, .timeline-card, .songs):not(.in) { opacity: 0; }
   .in { animation: rise 0.4s ease-out backwards; }
