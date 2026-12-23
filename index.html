@@ -450,7 +450,9 @@
         if (wait) wait += STAGGER;   // 카드보다 먼저 나오는 섹션 제목 몫
         entries.forEach(function (e) {
           if (!e.isIntersecting && e.boundingClientRect.top >= 0) return;
-          playIcon(e.target, wait + 250 + n++ * STAGGER);
+          // 인트로 영상에서 이어진 카드는 이미 보이는 상태라, 차례가 될 때까지 아이콘을 숨기지 않고 기다렸다 재생
+          if (e.target.classList.contains('played')) setTimeout(playIcon, 500 + n++ * STAGGER, e.target, 0);
+          else playIcon(e.target, wait + 250 + n++ * STAGGER);
           iconIo.unobserve(e.target);
         });
       }, { rootMargin: '0px 0px -14% 0px' });
@@ -470,7 +472,7 @@
         } else if (window.scrollY < 100) leadUntil = performance.now() + 480;
         document.querySelectorAll(':is(.section-head, .project-row, .timeline-card, .songs):not(.in)')
           .forEach(function (el) { io.observe(el); });
-        document.querySelectorAll('.project-row:not(.played)').forEach(function (row) { iconIo.observe(row); });
+        document.querySelectorAll('.project-row').forEach(function (row) { iconIo.observe(row); });
       }
       if (document.documentElement.classList.contains('intro')) document.addEventListener('introend', start, { once: true });
       else start();
