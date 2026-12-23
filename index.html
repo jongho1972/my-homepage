@@ -21,7 +21,7 @@
     }
   </script>
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" rel="stylesheet">
-  <link href="index.css?v=20261223a" rel="stylesheet">
+  <link href="index.css?v=20261223c" rel="stylesheet">
   <link href="favicon.svg" rel="icon" type="image/svg+xml">
   <link href="jh.jpg" rel="icon" type="image/jpeg" sizes="any">
   <link rel="preconnect" href="https://gc.zgo.at" crossorigin>
@@ -30,19 +30,19 @@
 <body ontouchstart=""><!-- ontouchstart: iOS에서 :active 누름 표시를 켜기 위함 -->
 
   <script>
-    // 인트로 영상 → 끝나거나 건너뛰면 splashend를 보내고 이름 자판 효과가 시작됨
+    // 인트로 영상 → 끝까지 보면 완성된 화면 그대로 홈페이지로(.settled), 건너뛰면 이름 자판 효과가 시작됨
     (function () {
       var root = document.documentElement;
       if (!root.classList.contains('splash-on')) return;
       var box = document.createElement('div'), video = document.createElement('video'), skip = document.createElement('button');
-      var done = false;
+      var done = false, FULL_AT = 8.2;   // 이 시각(초)부터 완성된 화면이 크게 보임
       box.className = 'splash';
       video.muted = true;
       video.setAttribute('muted', '');
       video.setAttribute('playsinline', '');
       video.setAttribute('aria-hidden', 'true');
       video.preload = 'auto';
-      video.src = matchMedia('(max-aspect-ratio: 1/1)').matches ? 'intro-mobile.mp4?v=20261223b' : 'intro-desktop.mp4?v=20261223b';
+      video.src = matchMedia('(max-aspect-ratio: 1/1)').matches ? 'intro-mobile.mp4?v=20261223c' : 'intro-desktop.mp4?v=20261223c';
       skip.type = 'button';
       skip.textContent = '건너뛰기';
       box.append(video, skip);
@@ -55,10 +55,21 @@
         clearTimeout(limit);
         removeEventListener('keydown', onKey);
         document.removeEventListener('visibilitychange', resume);
+        // 영상에 완성된 화면이 이미 크게 보였으면 지웠다 다시 쓰지 않음
+        if (video.ended || video.currentTime >= FULL_AT) root.classList.add('settled');
         root.classList.remove('splash-on');
         box.classList.add('leaving');
         document.dispatchEvent(new Event('splashend'));
         setTimeout(function () { video.pause(); box.remove(); }, 500);
+      }
+      // 마지막 장면의 글자 크기·왼쪽 여백을 실제 페이지에 맞춘 뒤 넘김 (영상은 세로 390×780px, 가로 1280×720px 화면 기준)
+      function settle() {
+        var w = innerWidth, portrait = video.videoHeight > video.videoWidth;
+        var cover = portrait ? Math.max(w / 390, innerHeight / 780) : Math.max(w / 1280, innerHeight / 720);
+        var column = portrait ? 390 : 560;   // 영상 속 본문 폭
+        var left = Math.max(0, (w - 560) / 2) - (w / cover - column) / 2;
+        video.style.transform = 'translateX(' + left + 'px) scale(' + 1 / cover + ')';
+        setTimeout(end, 340);
       }
       function onKey(e) { if (e.key === 'Escape') end(); }
       function resume() { if (!document.hidden && !done) video.play().catch(end); }
@@ -69,7 +80,7 @@
         clearTimeout(wait);
         try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
       });
-      video.addEventListener('ended', end);
+      video.addEventListener('ended', settle);
       video.addEventListener('error', end);
       box.addEventListener('click', end);
       box.addEventListener('touchmove', end, { passive: true });
@@ -127,7 +138,9 @@
             if (root.classList.contains('splash-on')) {   // 인트로 영상이 끝난 뒤 시작
               name.dataset.typed = '';
               name.classList.add('typing');
-              document.addEventListener('splashend', play, { once: true });
+              document.addEventListener('splashend', function () {
+                root.classList.contains('settled') ? finish() : play();
+              }, { once: true });
             } else play();
             // 조합 중 글자('잊' 등)의 폰트를 미리 받아 글꼴이 바뀌어 보이지 않게 함
             document.fonts.load('600 46px Pretendard', STEPS.join('')).catch(function () {});
@@ -448,10 +461,16 @@
       });
 
       function start() {
-        if (window.scrollY < 100) leadUntil = performance.now() + 480;
-        document.querySelectorAll('.section-head, .project-row, .timeline-card, .songs')
+        if (document.documentElement.classList.contains('settled')) {   // 영상에서 이미 조립된 첫 화면은 바로 표시
+          document.querySelectorAll('.section-head, .project-row, .timeline-card, .songs').forEach(function (el) {
+            if (el.getBoundingClientRect().top >= innerHeight) return;
+            el.style.animation = 'none';
+            el.classList.add('in', 'played');
+          });
+        } else if (window.scrollY < 100) leadUntil = performance.now() + 480;
+        document.querySelectorAll(':is(.section-head, .project-row, .timeline-card, .songs):not(.in)')
           .forEach(function (el) { io.observe(el); });
-        document.querySelectorAll('.project-row').forEach(function (row) { iconIo.observe(row); });
+        document.querySelectorAll('.project-row:not(.played)').forEach(function (row) { iconIo.observe(row); });
       }
       if (document.documentElement.classList.contains('intro')) document.addEventListener('introend', start, { once: true });
       else start();
