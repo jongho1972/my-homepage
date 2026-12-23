@@ -795,3 +795,37 @@ a { color: inherit; text-decoration: none; }
     animation: ping 0.7s ease-out both;
   }
 }
+
+/* 인트로 영상 — index.html의 body 첫 스크립트가 만들고, 끝나면 지움 */
+.splash-on { overflow: hidden; }
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--bg);
+  transition: opacity 0.45s ease;
+}
+.splash.leaving { opacity: 0; pointer-events: none; }
+.splash video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;   /* 마지막 장면의 로고·가로선이 실제 페이지와 겹치도록 */
+}
+.splash button {
+  position: absolute;
+  right: calc(16px + env(safe-area-inset-right));
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid rgba(241, 241, 239, 0.28);
+  border-radius: 999px;
+  background: rgba(12, 13, 14, 0.72);
+  color: var(--ink);
+  font: 500 14px/1 var(--font-sans);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.splash button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media print { .splash { display: none; } }
